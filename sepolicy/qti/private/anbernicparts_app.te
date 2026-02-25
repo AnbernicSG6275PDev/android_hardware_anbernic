@@ -1,0 +1,17 @@
+type anbernicparts_app, domain, coredomain;
+typeattribute anbernicparts_app mlstrustedsubject;
+
+app_domain(anbernicparts_app)
+
+allow anbernicparts_app {
+  app_api_service
+  audioserver_service
+  cameraserver_service
+  drmserver_service
+  mediaextractor_service
+  mediametrics_service
+  mediaserver_service
+}:service_manager find;
+
+allow anbernicparts_app system_app_data_file:dir create_dir_perms;
+allow anbernicparts_app system_app_data_file:{ file lnk_file } create_file_perms;
